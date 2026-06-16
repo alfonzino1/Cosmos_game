@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON VOID — Космический шутер</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Главное меню -->
+        <div id="menu-screen" class="overlay">
+            <h1 class="title">NEON VOID</h1>
+            <p class="subtitle">КОСМИЧЕСКИЙ ШУТЕР</p>
+            <div id="menu-highscores" class="menu-highscores"></div>
+            <div class="menu-prompt">НАЖМИ <span class="key">ENTER</span> ЧТОБЫ НАЧАТЬ</div>
+            <div class="controls-help">
+                <div><span class="key">WASD</span> / <span class="key">←→↑↓</span> — движение</div>
+                <div><span class="key">ПРОБЕЛ</span> — стрельба &nbsp; <span class="key">SHIFT</span> — сменить оружие</div>
+                <div><span class="key">P</span> / <span class="key">ESC</span> — пауза &nbsp; <span class="key">M</span> — звук вкл/выкл</div>
+            </div>
+        </div>
+
+        <!-- Игровой HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-left">
+                    <div class="hud-lives" id="hud-lives"></div>
+                    <div class="hud-hp-bar">
+                        <div class="hud-hp-fill" id="hud-hp-fill"></div>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div class="hud-score" id="hud-score">0</div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-wave">ВОЛНА <span id="hud-wave">1</span></div>
+                    <div class="hud-weapon" id="hud-weapon">ОДИНАРНЫЙ</div>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="hud-mute" id="hud-mute">🔊</div>
+            </div>
+        </div>
+
+        <!-- Экран паузы -->
+        <div id="pause-screen" class="overlay hidden">
+            <h2 class="title-small">ПАУЗА</h2>
+            <div class="menu-prompt">НАЖМИ <span class="key">P</span> ЧТОБЫ ПРОДОЛЖИТЬ</div>
+        </div>
+
+        <!-- Game Over -->
+        <div id="gameover-screen" class="overlay hidden">
+            <h2 class="title-small gameover-title">GAME OVER</h2>
+            <div id="gameover-newrecord" class="new-record hidden">🏆 НОВЫЙ РЕКОРД! 🏆</div>
+            <div class="gameover-score">СЧЁТ: <span id="gameover-score">0</span></div>
+            <div class="gameover-wave">ВОЛНА: <span id="gameover-wave">1</span></div>
+            <div class="menu-prompt">НАЖМИ <span class="key">ENTER</span> ЧТОБЫ ИГРАТЬ СНОВА</div>
+        </div>
+
+        <!-- Переход между волнами (показывается на canvas) -->
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
